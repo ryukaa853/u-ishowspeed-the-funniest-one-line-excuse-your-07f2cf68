@@ -33,6 +33,8 @@ def validate(line: str) -> str:
     """
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        raise ValueError("entry must not contain tabs or control characters")
     if line != line.strip():
         raise ValueError("entry must not have surrounding whitespace")
     if not MIN_CHARS <= len(line) <= MAX_CHARS:
